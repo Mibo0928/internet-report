@@ -1,0 +1,157 @@
+/* =========================================
+   BBS 展區 專用樣式
+   ========================================= */
+
+/* 這個展區的代表色：BBS 的青色（會覆蓋 style.css 的預設值） */
+:root {
+  --hall-accent: #55FFFF;       /* 亮青色：用在深色橫幅上 */
+  --hall-accent-dark: #0A8A8A;  /* 深青色：用在淺色牆面上 */
+}
+
+/* BBS 螢幕框 */
+.bbs-screen {
+  background-color: #000000;                    /* 背景：黑色 */
+  color: #C0C0C0;                               /* 文字：灰白色 */
+  font-family: "MingLiU", "細明體", monospace;  /* 字體：細明體 */
+  padding: 20px;                                /* 內距：文字和邊框之間留空間 */
+  border: 3px solid #1a1a1a;                    /* 細黑框：螢幕玻璃的邊緣 */
+  border-radius: 8px;                           /* 圓角 */
+  min-height: 220px;                            /* 最小高度：內容少也不會太扁 */
+  line-height: 1.8;                             /* 行距 */
+}
+/* 螢幕最上面的標題：青色 */
+.bbs-title {
+  color: #55FFFF;
+}
+
+/* 看板列表：寬度撐滿螢幕 */
+.bbs-board {
+  width: 100%;
+}
+
+/* 表頭：藍底白字 */
+.bbs-board th {
+  background-color: #0000AA;
+  color: #FFFFFF;
+  font-weight: normal;
+  padding: 2px 8px;
+}
+
+/* 每一格的內距 */
+.bbs-board td {
+  padding: 2px 8px;
+}
+
+/* 滑鼠移到某一列：整列變藍底黃字 */
+.bbs-board tbody tr:hover {
+  background-color: #0000AA;
+  color: #FFFF55;
+  cursor: pointer;
+}
+
+/* 人氣「爆!」：紅色 */
+.bbs-board .hot {
+  color: #FF5555;
+}
+
+/* 最下面的操作提示：深灰色 */
+.bbs-hint {
+  color: #808080;
+  margin-top: 12px;
+}
+/* 文章開頭：作者、標題、時間 */
+.bbs-article-head p {
+  margin: 0;
+}
+
+/* 「作者」「標題」「時間」小標籤：藍底白字 */
+.bbs-tag {
+  background-color: #0000AA;
+  color: #FFFFFF;
+  padding: 0 6px;
+  margin-right: 8px;
+}
+
+/* 文章內容：白色字 */
+.bbs-article-body {
+  color: #FFFFFF;
+  margin: 16px 0;
+}
+
+/* 文章結尾的分隔線 */
+.bbs-divider {
+  margin-bottom: 4px;
+}
+
+/* 每一行推文 */
+.push-line {
+  margin: 0;
+}
+
+/* 推：白色粗體 */
+.push-good {
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+/* 噓、→：紅色 */
+.push-bad,
+.push-arrow {
+  color: #FF5555;
+}
+
+/* 帳號：黃色 */
+.push-id {
+  color: #FFFF55;
+}
+
+/* 時間：靠右、深灰色 */
+.push-time {
+  float: right;
+  color: #808080;
+}
+
+/* ========== 復古電腦外殼 ========== */
+
+/* 米色外殼 */
+.crt-body {
+  background-color: #CFC8B6;
+  border-radius: 16px;
+  padding: 16px 16px 10px;
+}
+
+/* 電源燈那一行：靠右 */
+.crt-power {
+  text-align: right;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #6E6857;
+  margin-top: 8px;
+}
+
+/* 綠色電源燈：border-radius 50% 讓正方形變成圓形 */
+.crt-led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #3BD16F;
+  margin-right: 6px;
+}
+
+/* 脖子：margin 0 auto 讓它置中 */
+.crt-neck {
+  width: 90px;
+  height: 16px;
+  background-color: #BDB5A1;
+  margin: 0 auto;
+}
+
+/* 底座 */
+.crt-base {
+  width: 180px;
+  height: 10px;
+  background-color: #AFA791;
+  border-radius: 5px;
+  margin: 0 auto;
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>網路時光博物館｜網路時光博物館</title>
+  <!-- 1. Bootstrap 4.6 的 CSS（放最前面） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- 2. Google 字型：思源宋體（展區大標題用） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap">
+  <!-- 3. 所有頁面共用的樣式：導覽列、展區共用版面 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 4. Bootstrap 4.6 的 JS（照上課模板）：先放 jQuery，再放 popper，最後放 bootstrap.bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== 導覽列（每頁都一樣，只有 active 的位置不同） ========== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-museum fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">網路時光博物館</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="index.html">大廳 <span class="sr-only">(目前頁面)</span></a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="bbs.html">BBS</a></li>
+          <li class="nav-item"><a class="nav-link" href="y2k.html">2000 年代</a></li>
+          <li class="nav-item"><a class="nav-link" href="social.html">社群</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">短影音</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== ① 輪播：一張一個展區（照上課模板的寫法） ========== -->
+  <div id="myCarousel" class="carousel slide lobby-carousel">
+
+    <!-- 下方的小橫條：點了跳到第幾張 -->
+    <ul class="carousel-indicators">
+      <li class="item1 active"></li>
+      <li class="item2"></li>
+      <li class="item3"></li>
+      <li class="item4"></li>
+    </ul>
+
+    <!-- 四張輪播：不用照片，用 HTML＋CSS 做，跟展區的深色橫幅同一個風格 -->
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="lobby-slide hall-bbs">
+          <span class="hero-bg-text" aria-hidden="true">BBS</span>
+          <div class="container hero-content">
+            <p class="slide-hall">HALL 01 ・ 1990s</p>
+            <p class="slide-title">BBS 展區</p>
+            <p class="slide-intro">在看板上討論的純文字年代</p>
+            <a class="slide-btn" href="bbs.html">進入展區 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="lobby-slide hall-y2k">
+          <span class="hero-bg-text" aria-hidden="true">2000s</span>
+          <div class="container hero-content">
+            <p class="slide-hall">HALL 02 ・ 2000s</p>
+            <p class="slide-title">即時通與部落格</p>
+            <p class="slide-intro">下課回家，先登入即時通</p>
+            <a class="slide-btn" href="y2k.html">進入展區 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="lobby-slide hall-social">
+          <span class="hero-bg-text" aria-hidden="true">LIKE</span>
+          <div class="container hero-content">
+            <p class="slide-hall">HALL 03 ・ 2010s</p>
+            <p class="slide-title">社群網站</p>
+            <p class="slide-intro">加好友、按讚、打卡</p>
+            <a class="slide-btn" href="social.html">進入展區 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="lobby-slide hall-video">
+          <span class="hero-bg-text" aria-hidden="true">SWIPE</span>
+          <div class="container hero-content">
+            <p class="slide-hall">HALL 04 ・ 2020s</p>
+            <p class="slide-title">短影音</p>
+            <p class="slide-intro">手指一滑，下一支影片就來了</p>
+            <a class="slide-btn" href="video.html">進入展區 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 左右箭頭 -->
+    <a class="carousel-control-prev" href="#myCarousel">
+      <span class="carousel-control-prev-icon"></span>
+    </a>
+    <a class="carousel-control-next" href="#myCarousel">
+      <span class="carousel-control-next-icon"></span>
+    </a>
+  </div>
+
+  <!-- ========== 頁面內容 ========== -->
+  <main class="container py-5">
+
+    <!-- ② 主軸介紹＋時間線 -->
+    <section class="lobby-intro text-center mb-5">
+      <h1 class="lobby-title">網路改變了我們交流的方式</h1>
+      <p class="lobby-text">從在 BBS 看板上討論，到被演算法推薦下一支影片，這 30 年來，人們在網路上聊天、分享、交朋友的方式一直在改變。走進四個展區，看看每個時代的人怎麼上網。</p>
+      <div class="row mt-4">
+        <div class="col-6 col-md-3 mb-3">
+          <div class="timeline-step hall-bbs">
+            <p class="timeline-year">1990s</p>
+            <p class="timeline-text">在看板上討論</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="timeline-step hall-y2k">
+            <p class="timeline-year">2000s</p>
+            <p class="timeline-text">聊天・分享生活</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="timeline-step hall-social">
+            <p class="timeline-year">2010s</p>
+            <p class="timeline-text">按讚・跟好友互動</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+          <div class="timeline-step hall-video">
+            <p class="timeline-year">2020s</p>
+            <p class="timeline-text">被演算法推薦</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 展區入口卡片：手機 2 張一排、電腦 4 張一排 -->
+    <section class="mb-5">
+      <h2 class="lobby-heading">展區導覽</h2>
+      <div class="row">
+        <div class="col-6 col-lg-3 mb-4">
+          <!-- 整張卡片都是連結：用 <a> 包住 -->
+          <a class="card hall-card h-100 hall-bbs" href="bbs.html">
+            <!-- 迷你展品：BBS 看板列表（純裝飾，aria-hidden 讓螢幕報讀軟體略過） -->
+            <div class="hall-thumb" aria-hidden="true">
+              <div class="thumb-crt">
+                <div class="thumb-bbs">
+                  <p class="t-cyan">【看板列表】</p>
+                  <p class="t-head">編號 看板　 人氣</p>
+                  <p>1 Chat　 <span class="t-red">爆!</span></p>
+                  <p>2 Movie　856</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="hall-card-no">HALL 01</p>
+              <h3 class="hall-card-title">BBS</h3>
+              <p class="hall-card-meta">1990s ・ 大頭電腦</p>
+              <p class="hall-card-go">進入展區 →</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3 mb-4">
+          <!-- 整張卡片都是連結：用 <a> 包住 -->
+          <a class="card hall-card h-100 hall-y2k" href="y2k.html">
+            <!-- 迷你展品：即時通聊天視窗 -->
+            <div class="hall-thumb" aria-hidden="true">
+              <div class="thumb-lcd">
+                <div class="thumb-desktop">
+                  <div class="thumb-im">
+                    <p class="thumb-im-bar">與 ~*小美*~ 的對話</p>
+                    <p class="thumb-im-msg">~*小美*~ 說：安安</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="hall-card-no">HALL 02</p>
+              <h3 class="hall-card-title">即時通與部落格</h3>
+              <p class="hall-card-meta">2000s ・ 液晶螢幕</p>
+              <p class="hall-card-go">進入展區 →</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3 mb-4">
+          <!-- 整張卡片都是連結：用 <a> 包住 -->
+          <a class="card hall-card h-100 hall-social" href="social.html">
+            <!-- 迷你展品：動態牆＋紅色通知點 -->
+            <div class="hall-thumb" aria-hidden="true">
+              <div class="thumb-laptop">
+                <div class="thumb-fb">
+                  <div class="thumb-fb-bar"><span class="thumb-badge">3</span></div>
+                  <div class="thumb-fb-post">
+                    <div class="thumb-fb-photo"></div>
+                    <p>讚　留言　分享</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="hall-card-no">HALL 03</p>
+              <h3 class="hall-card-title">社群網站</h3>
+              <p class="hall-card-meta">2010s ・ 筆電</p>
+              <p class="hall-card-go">進入展區 →</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3 mb-4">
+          <!-- 整張卡片都是連結：用 <a> 包住 -->
+          <a class="card hall-card h-100 hall-video" href="video.html">
+            <!-- 迷你展品：手機短影音 -->
+            <div class="hall-thumb" aria-hidden="true">
+              <div class="thumb-phone">
+                <div class="thumb-video">
+                  <span class="thumb-heart"></span>
+                  <span class="thumb-caption"></span>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="hall-card-no">HALL 04</p>
+              <h3 class="hall-card-title">短影音</h3>
+              <p class="hall-card-meta">2020s ・ 手機</p>
+              <p class="hall-card-go">進入展區 →</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 你可能會好奇：摺疊選單（一次只打開一題） -->
+    <section class="lobby-faq">
+      <h2 class="lobby-heading">你可能會好奇</h2>
+      <div class="accordion" id="lobbyFaq">
+        <div class="card">
+          <div class="card-header" id="q1">
+            <button class="btn btn-link btn-block text-left collapsed" type="button"
+              data-toggle="collapse" data-target="#a1" aria-expanded="false" aria-controls="a1">
+              我沒用過 BBS，看得懂嗎？
+            </button>
+          </div>
+          <div id="a1" class="collapse" aria-labelledby="q1" data-parent="#lobbyFaq">
+            <div class="card-body">看得懂！每個展品旁邊都有說明牌和「當年的用語」。</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" id="q2">
+            <button class="btn btn-link btn-block text-left collapsed" type="button"
+              data-toggle="collapse" data-target="#a2" aria-expanded="false" aria-controls="a2">
+              開心水族箱現在還能玩嗎？
+            </button>
+          </div>
+          <div id="a2" class="collapse" aria-labelledby="q2" data-parent="#lobbyFaq">
+            <div class="card-body">可以！中文版到現在都還在營運，只有英文、法文、西班牙文版本會在 2026 年 12 月 30 日停止。</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" id="q3">
+            <button class="btn btn-link btn-block text-left collapsed" type="button"
+              data-toggle="collapse" data-target="#a3" aria-expanded="false" aria-controls="a3">
+              這些畫面是截圖嗎？
+            </button>
+          </div>
+          <div id="a3" class="collapse" aria-labelledby="q3" data-parent="#lobbyFaq">
+            <div class="card-body">不是，畫面都是用 HTML 和 CSS 一點一點做出來的；短影音裡的照片是我自己在嘉義拍的。</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" id="q4">
+            <button class="btn btn-link btn-block text-left collapsed" type="button"
+              data-toggle="collapse" data-target="#a4" aria-expanded="false" aria-controls="a4">
+              下一個時代會是什麼？
+            </button>
+          </div>
+          <div id="a4" class="collapse" aria-labelledby="q4" data-parent="#lobbyFaq">
+            <div class="card-body">也許是 AI？2025 年台灣網路報告調查，AI 應用的普及率已經達到 43.19%。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 輪播的程式（照上課模板）：網頁載入完成後，啟動輪播、小橫條和左右箭頭 -->
+  <script>
+    $(document).ready(function(){
+      // 啟動輪播，並開始自動播放（每 5 秒換一張）
+      // 註：Bootstrap 4.6 只寫 .carousel() 可能不會自動播放，所以多加 "cycle"
+      $("#myCarousel").carousel({ interval: 5000 });
+      $("#myCarousel").carousel("cycle");
+
+      // 點下方的小橫條，跳到對應的那一張（從 0 開始數）
+      $(".item1").click(function(){ $("#myCarousel").carousel(0); });
+      $(".item2").click(function(){ $("#myCarousel").carousel(1); });
+      $(".item3").click(function(){ $("#myCarousel").carousel(2); });
+      $(".item4").click(function(){ $("#myCarousel").carousel(3); });
+
+      // 左右箭頭：上一張、下一張
+      $(".carousel-control-prev").click(function(){ $("#myCarousel").carousel("prev"); });
+      $(".carousel-control-next").click(function(){ $("#myCarousel").carousel("next"); });
+    });
+  </script>
+
+</body>
+</html>

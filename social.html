@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社群展區｜網路時光博物館</title>
+  <!-- 1. Bootstrap 4.6 的 CSS（放最前面） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- 2. Google 字型：思源宋體（展區大標題用） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap">
+  <!-- 3. 所有頁面共用的樣式：導覽列、展區共用版面 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 這個展區專用的樣式（放在 style.css 後面，才能覆蓋共用設定） -->
+  <link rel="stylesheet" href="css/social.css">
+  <!-- 4. Bootstrap 4.6 的 JS（照上課模板）：先放 jQuery，再放 popper，最後放 bootstrap.bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== 導覽列（每頁都一樣，只有 active 的位置不同） ========== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-museum fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">網路時光博物館</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">大廳</a></li>
+          <li class="nav-item"><a class="nav-link" href="bbs.html">BBS</a></li>
+          <li class="nav-item"><a class="nav-link" href="y2k.html">2000 年代</a></li>
+          <li class="nav-item active">
+            <a class="nav-link" href="social.html">社群 <span class="sr-only">(目前頁面)</span></a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="video.html">短影音</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 展區主視覺：深色橫幅 ========== -->
+  <header class="exhibit-hero">
+    <span class="hero-bg-text" aria-hidden="true">LIKE</span>
+    <div class="container hero-content">
+      <p class="hero-hall">HALL 03 ・ 2010s</p>
+      <h1 class="hero-title">社群網站</h1>
+      <p class="hero-intro">加好友、按讚、打卡，生活開始公開在動態牆上。</p>
+    </div>
+  </header>
+
+  <!-- ========== 頁面內容 ========== -->
+  <main class="container py-5">
+
+    <!-- 展品一：動態牆 -->
+    <div class="row mb-5">
+      <!-- 左格：展品 -->
+      <div class="col-md-7">
+        <!-- 筆電：螢幕（含鏡頭）→ 鍵盤底座 -->
+        <div class="laptop">
+          <div class="laptop-screen">
+            <span class="laptop-camera"></span>
+            <!-- 螢幕加上 fb-page：變成社群網站的首頁 -->
+            <div class="laptop-display fb-page">
+              <!-- 頂端列：右邊的「通知」有紅色數字 -->
+              <div class="fb-topbar">
+                <span class="fb-search">搜尋朋友……</span>
+                <span class="fb-nav">首頁</span>
+                <span class="fb-nav">好友</span>
+                <span class="fb-nav">通知<span class="fb-badge">3</span></span>
+              </div>
+              <!-- 一則好友的貼文 -->
+              <div class="fb-feed">
+                <div class="fb-post">
+                  <div class="fb-post-head">
+                    <span class="fb-avatar"></span>
+                    <div>
+                      <p class="fb-name">小美</p>
+                      <p class="fb-meta">2 小時前 · 在 嘉義火車站 打卡</p>
+                    </div>
+                  </div>
+                  <p class="fb-text">終於放暑假了！！！大家要出去玩嗎</p>
+                  <!-- 照片：用漸層畫出天空和海 -->
+                  <div class="fb-photo"></div>
+                  <p class="fb-likes">阿明、小華和其他 23 人說這讚</p>
+                  <div class="fb-actions">
+                    <span class="fb-like">讚</span>
+                    <span>留言</span>
+                    <span>分享</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base">
+            <div class="laptop-notch"></div>
+          </div>
+        </div>
+      </div>
+      <!-- 右格：說明牌 -->
+      <div class="col-md-5">
+        <div class="exhibit-label">
+          <p class="label-no">EXHIBIT 01</p>
+          <h2>動態牆</h2>
+          <p class="label-text">打開臉書，首頁就是朋友們的最新動態：去哪裡玩、吃了什麼、心情如何。按讚和留言，成了關心朋友的新方式；右上角的紅色數字，提醒你有人回應了。</p>
+          <!-- 當年的用語 -->
+          <div class="label-terms">
+            <p class="terms-title">當年的用語</p>
+            <ul>
+              <li><span>按讚</span>表示喜歡、支持，也代表「我看到了」</li>
+              <li><span>打卡</span>在貼文上標記自己在哪裡</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 展品二：臉書小遊戲 -->
+    <div class="row mb-5">
+      <!-- 左格：展品 -->
+      <div class="col-md-7">
+        <!-- 筆電：螢幕（含鏡頭）→ 鍵盤底座 -->
+        <div class="laptop">
+          <div class="laptop-screen">
+            <span class="laptop-camera"></span>
+            <!-- 螢幕加上 aquarium：變成水族箱遊戲 -->
+            <div class="laptop-display aquarium">
+              <!-- 遊戲上方：名稱、金幣、寶石 -->
+              <div class="aq-topbar">
+                <span>小美的水族箱</span>
+                <span>金幣 1,280　寶石 36</span>
+              </div>
+              <!-- 水族箱：魚、泡泡、水草、沙子都是用 CSS 畫的 -->
+              <div class="aq-tank">
+                <div class="aq-plant aq-plant-1"></div>
+                <div class="aq-plant aq-plant-2"></div>
+                <div class="fish fish-1"></div>
+                <div class="fish fish-2"></div>
+                <div class="fish fish-3"></div>
+                <span class="bubble bubble-1"></span>
+                <span class="bubble bubble-2"></span>
+                <span class="bubble bubble-3"></span>
+                <div class="aq-sand"></div>
+              </div>
+              <!-- 好友互動的通知 -->
+              <p class="aq-notice">阿明 來你的水族箱幫魚餵食了！</p>
+            </div>
+          </div>
+          <div class="laptop-base">
+            <div class="laptop-notch"></div>
+          </div>
+        </div>
+      </div>
+      <!-- 右格：說明牌 -->
+      <div class="col-md-5">
+        <div class="exhibit-label">
+          <p class="label-no">EXHIBIT 02</p>
+          <h2>臉書小遊戲</h2>
+          <p class="label-text">2009 年前後，開心農場、開心水族箱等小遊戲在台灣爆紅，很多人是為了跟朋友一起玩，才申請臉書帳號。開心農場在 2017 年結束營運，開心水族箱則一直營運到今天。</p>
+          <!-- 當年的用語 -->
+          <div class="label-terms">
+            <p class="terms-title">當年的用語</p>
+            <ul>
+              <li><span>偷菜</span>到朋友的農場偷採成熟的作物</li>
+              <li><span>收寶石</span>魚會產出寶石，要趕在好友撿走前收</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小知識：置中的大字引言 -->
+    <section class="exhibit-trivia">
+      <p class="trivia-tag">DID YOU KNOW</p>
+      <blockquote class="trivia-quote">「年初不到 10 萬人，年底將近 300 萬人」</blockquote>
+      <p class="trivia-source">── 2009 年，Facebook 台灣用戶人數的變化</p>
+    </section>
+
+  </main>
+
+</body>
+</html>

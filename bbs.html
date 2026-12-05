@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBS 展區｜網路時光博物館</title>
+  <!-- 1. Bootstrap 4.6 的 CSS（放最前面） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- 2. Google 字型：思源宋體（展區大標題用） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap">
+  <!-- 3. 所有頁面共用的樣式：導覽列、展區共用版面 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 這個展區專用的樣式（放在 style.css 後面，才能覆蓋共用設定） -->
+  <link rel="stylesheet" href="css/bbs.css">
+  <!-- 4. Bootstrap 4.6 的 JS（照上課模板）：先放 jQuery，再放 popper，最後放 bootstrap.bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== 導覽列（每頁都一樣，只有 active 的位置不同） ========== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-museum fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">網路時光博物館</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">大廳</a></li>
+          <li class="nav-item active">
+            <a class="nav-link" href="bbs.html">BBS <span class="sr-only">(目前頁面)</span></a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="y2k.html">2000 年代</a></li>
+          <li class="nav-item"><a class="nav-link" href="social.html">社群</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">短影音</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 展區主視覺：深色橫幅（寬度撐滿整個畫面，所以放在 container 外面） ========== -->
+  <header class="exhibit-hero">
+    <!-- 背景的超大裝飾字：aria-hidden 讓螢幕報讀軟體略過它 -->
+    <span class="hero-bg-text" aria-hidden="true">BBS</span>
+    <div class="container hero-content">
+      <p class="hero-hall">HALL 01 ・ 1990s</p>
+      <h1 class="hero-title">BBS 展區</h1>
+      <p class="hero-intro">在網頁還不普及的年代，大學生用純文字的 BBS 聊天、討論、交朋友。</p>
+    </div>
+  </header>
+
+  <!-- ========== 頁面內容 ========== -->
+  <main class="container py-5">
+
+    <!-- 展品一：看板列表 -->
+    <div class="row mb-5">
+      <!-- 左格：螢幕 -->
+      <div class="col-md-7">
+        <!-- 復古電腦：外殼 → 螢幕 → 電源燈 → 脖子 → 底座 -->
+        <div class="crt">
+          <div class="crt-body">
+            <div class="bbs-screen">
+              <p class="bbs-title">【看板列表】 時光站 BBS</p>
+              <table class="bbs-board">
+                <thead>
+                  <tr><th>編號</th><th>看板</th><th>中文敘述</th><th>人氣</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>Chat</td><td>◎天南地北閒聊區</td><td class="hot">爆!</td></tr>
+                  <tr><td>2</td><td>Movie</td><td>◎電影討論</td><td>856</td></tr>
+                  <tr><td>3</td><td>Food</td><td>◎美食分享</td><td>523</td></tr>
+                  <tr><td>4</td><td>Music</td><td>◎音樂與演唱會</td><td>311</td></tr>
+                  <tr><td>5</td><td>Campus</td><td>◎校園生活</td><td>97</td></tr>
+                </tbody>
+              </table>
+              <p class="bbs-hint">(↑↓)選擇看板　(→)進入　(←)離開</p>
+            </div>
+            <div class="crt-power"><span class="crt-led"></span>POWER</div>
+          </div>
+          <div class="crt-neck"></div>
+          <div class="crt-base"></div>
+        </div>
+      </div>
+      <!-- 右格：說明牌 -->
+      <div class="col-md-5">
+        <div class="exhibit-label">
+          <p class="label-no">EXHIBIT 01</p>
+          <h2>看板列表</h2>
+          <p class="label-text">BBS 上的討論區叫做「看板」，每個看板有自己的主題，例如電影、美食、音樂。上站後先選看板，再進去看文章。</p>
+          <!-- 當年的用語：放在說明牌最下面 -->
+          <div class="label-terms">
+            <p class="terms-title">當年的用語</p>
+            <ul>
+              <li><span>爆</span>人氣很高，代表這個看板正熱鬧</li>
+              <li><span>板主</span>管理看板的人，負責維持秩序</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 展品二：文章與推文 -->
+    <div class="row mb-5">
+      <!-- 左格：螢幕 -->
+      <div class="col-md-7">
+        <!-- 復古電腦：外殼 → 螢幕 → 電源燈 → 脖子 → 底座 -->
+        <div class="crt">
+          <div class="crt-body">
+            <div class="bbs-screen">
+              <div class="bbs-article-head">
+                <p><span class="bbs-tag">作者</span>neo (時光旅人)</p>
+                <p><span class="bbs-tag">標題</span>[心得] 第一次自己做網頁</p>
+                <p><span class="bbs-tag">時間</span>1998/12/05 23:15</p>
+              </div>
+              <p class="bbs-article-body">研究了一整晚的 HTML，表格終於乖乖對齊了，好有成就感！</p>
+              <p class="bbs-divider">--</p>
+              <p class="push-line"><span class="push-good">推</span> <span class="push-id">abc123</span>: 恭喜！拍拍手 <span class="push-time">12/05 23:20</span></p>
+              <p class="push-line"><span class="push-bad">噓</span> <span class="push-id">xyz</span>: 表格排版早就過時了 <span class="push-time">12/05 23:22</span></p>
+              <p class="push-line"><span class="push-arrow">→</span> <span class="push-id">abc123</span>: 樓上不要這樣 <span class="push-time">12/05 23:23</span></p>
+              <p class="push-line"><span class="push-good">推</span> <span class="push-id">mimi</span>: 期末加油 <span class="push-time">12/05 23:30</span></p>
+            </div>
+            <div class="crt-power"><span class="crt-led"></span>POWER</div>
+          </div>
+          <div class="crt-neck"></div>
+          <div class="crt-base"></div>
+        </div>
+      </div>
+      <!-- 右格：說明牌 -->
+      <div class="col-md-5">
+        <div class="exhibit-label">
+          <p class="label-no">EXHIBIT 02</p>
+          <h2>文章與推文</h2>
+          <p class="label-text">看完文章可以在下面留一行回覆：「推」表示贊同、「噓」表示反對、「→」是單純留言。</p>
+          <!-- 當年的用語：放在說明牌最下面 -->
+          <div class="label-terms">
+            <p class="terms-title">當年的用語</p>
+            <ul>
+              <li><span>樓上</span>指上一則推文的人</li>
+              <li><span>推</span>後來變成日常口語，表示推薦、贊同</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小知識：置中的大字引言 -->
+    <section class="exhibit-trivia">
+      <p class="trivia-tag">DID YOU KNOW</p>
+      <!-- blockquote：專門用來放「引用的話」的標籤 -->
+      <blockquote class="trivia-quote">「BBS 玩太多，會 Bye Bye School」</blockquote>
+      <p class="trivia-source">── 1990 年代中期流傳於校園的一句話</p>
+    </section>
+
+  </main>
+
+</body>
+</html>

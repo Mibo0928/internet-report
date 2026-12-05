@@ -1,0 +1,265 @@
+/* =========================================
+   2000 年代展區 專用樣式
+   只有這一頁會載入這個檔案，改這裡不會影響其他頁面
+   ========================================= */
+
+/* 這個展區的代表色：即時通的藍色（會覆蓋 style.css 的預設值） */
+:root {
+  --hall-accent: #6FA3FF;       /* 亮藍色：用在深色橫幅上 */
+  --hall-accent-dark: #1F56C8;  /* 深藍色：用在淺色牆面上 */
+}
+
+/* ========== 銀色液晶螢幕 ========== */
+/* BBS 展區是米色大頭電腦，這裡換成比較薄的液晶螢幕，表現裝置的演變 */
+
+/* 銀色外框：比 BBS 的電腦外殼薄 */
+.lcd-body {
+  background-color: #C3C8D0;
+  border: 1px solid #A7ADB6;
+  border-radius: 8px;
+  padding: 12px 12px 6px;
+}
+
+/* 螢幕本體：之後放即時通和部落格 */
+.lcd-screen {
+  background-color: #2B3A4F;
+  min-height: 280px;
+  border: 2px solid #1A1F27;
+}
+
+/* 電源燈那一行：靠右 */
+.lcd-power {
+  text-align: right;
+  padding-top: 4px;
+}
+
+/* 藍色電源燈：2000 年代的液晶螢幕很流行藍色燈 */
+.lcd-led {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #4DA3FF;
+}
+
+/* 支架：細長 */
+.lcd-neck {
+  width: 40px;
+  height: 28px;
+  background-color: #A7ADB6;
+  margin: 0 auto;
+}
+
+/* 底座：扁平 */
+.lcd-base {
+  width: 160px;
+  height: 8px;
+  background-color: #9097A1;
+  border-radius: 4px;
+  margin: 0 auto;
+}
+
+/* ========== 展品一：即時通聊天視窗 ========== */
+
+/* 螢幕變成藍色桌面，視窗放在正中間 */
+.im-desktop {
+  background-color: #3A6EA5;
+  padding: 28px;
+  display: flex;
+  align-items: center;                /* 垂直置中 */
+  justify-content: center;            /* 水平置中 */
+}
+
+/* 聊天視窗本體 */
+.im-window {
+  width: 100%;
+  max-width: 380px;
+  background-color: #EEF2F8;
+  border: 1px solid #2457C5;
+  font-family: "PMingLiU", "新細明體", sans-serif;  /* 當年電腦上最常見的中文字體 */
+  font-size: 0.85rem;
+}
+
+/* 藍色標題列：用漸層做出立體感 */
+.im-titlebar {
+  background: linear-gradient(#3A7BE0, #2457C5);
+  color: #FFFFFF;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;     /* 標題靠左、按鈕靠右 */
+}
+
+/* 對方的狀態列 */
+.im-status {
+  margin: 0;
+  padding: 6px 8px;
+  color: #333333;
+  border-bottom: 1px solid #C5CCD8;
+}
+
+/* 綠色上線燈 */
+.im-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #35B44A;
+  margin-right: 6px;
+}
+
+/* 對話區：白底 */
+.im-messages {
+  background-color: #FFFFFF;
+  margin: 8px;
+  padding: 8px 10px;
+  border: 1px solid #C5CCD8;
+  color: #222222;
+}
+
+.im-messages p {
+  margin-bottom: 6px;
+}
+
+/* 「誰 說：」：自己藍色、對方粉紅色 */
+.im-me {
+  color: #2457C5;
+}
+
+.im-friend {
+  color: #C2367A;
+}
+
+/* 系統訊息：灰色小字 */
+.im-messages .im-system {
+  color: #888888;
+  font-size: 0.75rem;
+  margin-bottom: 0;
+}
+
+/* 輸入列 */
+.im-input {
+  display: flex;
+  align-items: center;
+  padding: 0 8px 8px;
+}
+
+.im-typing {
+  flex: 1;                            /* 佔滿剩下的空間，把按鈕推到右邊 */
+  color: #999999;
+}
+
+/* 震動按鈕 */
+.im-nudge {
+  background-color: #D7DEE9;
+  border: 1px solid #7B8594;
+  font-size: 0.8rem;
+  padding: 1px 10px;
+  cursor: pointer;
+}
+
+/* ========== 震動效果 ========== */
+
+/* 滑鼠移到「震動」按鈕上 → 整個聊天視窗抖兩下
+   :has() 的意思是「裡面有……的」：
+   「裡面有一個被滑鼠指著的震動按鈕」的聊天視窗 */
+.im-window:has(.im-nudge:hover) {
+  animation: nudge 0.4s 2;            /* 播放 nudge 動畫，每次 0.4 秒，播 2 次 */
+}
+
+/* 定義 nudge 動畫：左右上下小幅度移動 */
+@keyframes nudge {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(-6px, 2px); }
+  40%      { transform: translate(6px, -2px); }
+  60%      { transform: translate(-4px, 2px); }
+  80%      { transform: translate(4px, -1px); }
+}
+
+/* ========== 展品二：個人部落格 ========== */
+/* 故意做得花俏：深紫底、粉紅和黃色，表現當年大家把部落格裝飾得很華麗 */
+
+/* 整個部落格頁面 */
+.blog-page {
+  background-color: #2A1838;
+  color: #F6D9F0;
+  font-family: "PMingLiU", "新細明體", sans-serif;
+  font-size: 0.85rem;
+  padding: 18px 20px;
+}
+
+.blog-page p {
+  margin-bottom: 6px;
+}
+
+/* 部落格標題：text-shadow 讓字發光 */
+.blog-page .blog-title {
+  text-align: center;
+  font-size: 1.4rem;
+  color: #FF8AD8;
+  text-shadow: 0 0 6px #FF4FC1, 0 0 12px #FF4FC1;   /* 兩層粉紅光暈 */
+  margin-bottom: 2px;
+}
+
+/* 歡迎詞：黃色小字 */
+.blog-page .blog-welcome {
+  text-align: center;
+  color: #FFE66B;
+  font-size: 0.75rem;
+  margin-bottom: 12px;
+}
+
+/* 心情文章：粉紅虛線框 */
+.blog-post {
+  background-color: #3B2350;
+  border: 1px dashed #FF8AD8;         /* dashed＝虛線 */
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.blog-page .blog-post-title {
+  color: #FF8AD8;
+  font-weight: bold;
+}
+
+/* 文章日期和回應數：淡紫色小字 */
+.blog-page .blog-post-info {
+  color: #B88DCC;
+  font-size: 0.75rem;
+  margin-bottom: 0;
+}
+
+/* 留言板標題 */
+.blog-page .blog-board-title {
+  color: #FFE66B;
+  margin-bottom: 4px;
+}
+
+/* 每一則留言：小框分開 */
+.blog-comment {
+  background-color: #3B2350;
+  border-left: 3px solid #FFE66B;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+
+/* 留言者的名字 */
+.blog-comment-name {
+  color: #FF8AD8;
+}
+
+/* 最底下：音樂在左、計數器在右 */
+.blog-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-top: 12px;
+}
+
+/* 訪客計數器：黑底綠字，像電子數字 */
+.blog-counter {
+  background-color: #000000;
+  color: #5CFF5C;
+  font-family: "Courier New", monospace;
+  padding: 0 4px;
+  letter-spacing: 1px;
+}

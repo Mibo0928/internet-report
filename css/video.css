@@ -1,0 +1,279 @@
+/* =========================================
+   短影音展區 專用樣式
+   只有這一頁會載入這個檔案，改這裡不會影響其他頁面
+   ========================================= */
+
+/* 這個展區的代表色：IG 的桃紅色（會覆蓋 style.css 的預設值） */
+:root {
+  --hall-accent: #FF4D8D;       /* 亮桃紅：用在深色橫幅上 */
+  --hall-accent-dark: #C13584;  /* 深桃紅：用在淺色牆面上 */
+}
+
+/* ========== 手機 ========== */
+/* 裝置演變的最後一站：大頭電腦 → 液晶螢幕 → 筆電 → 手機 */
+
+/* 手機外框：窄長、大圓角、放在格子正中間 */
+.phone {
+  width: 260px;
+  margin: 0 auto;
+  background-color: #111111;
+  border-radius: 38px;
+  padding: 10px;
+}
+
+/* 螢幕 */
+.phone-screen {
+  position: relative;                 /* 讓裡面的東西以螢幕為基準定位 */
+  height: 500px;
+  border-radius: 30px;
+  overflow: hidden;                   /* 超出螢幕的部分不顯示（影片往上滑就靠它） */
+  font-family: "Microsoft JhengHei", sans-serif;
+  color: #FFFFFF;
+}
+
+.phone-screen p {
+  margin: 0;
+}
+
+/* 動態島：螢幕上方中間的黑色膠囊 */
+.phone-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 84px;
+  margin-left: -42px;                 /* 往回移自己寬度的一半 → 置中 */
+  height: 24px;
+  border-radius: 12px;
+  background-color: #111111;
+  z-index: 3;                         /* 疊在最上層 */
+}
+
+/* ========== 展品一：短影音畫面 ========== */
+
+/* 上方分頁標籤：疊在影片上面，固定不動 */
+.sv-tabs {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);  /* 文字加一點陰影，疊在照片上比較清楚 */
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sv-tab-active {
+  color: #FFFFFF;
+  font-weight: bold;
+  border-bottom: 2px solid #FFFFFF;
+  padding-bottom: 2px;
+}
+
+/* 影片軌道：4 支影片疊起來，高度是螢幕的 4 倍 */
+.sv-track {
+  height: 400%;
+  animation: swipe 12s ease-in-out infinite;  /* 12 秒滑完一輪，無限重複 */
+}
+
+/* 每一支影片：高度是軌道的 1/4，也就是剛好一個螢幕 */
+.sv-video {
+  position: relative;
+  height: 25%;
+}
+
+/* 三支影片的畫面：自己拍的照片
+   ・background 可以疊好幾層，用逗號隔開，寫在前面的在上層
+   ・上層是「上下變暗」的漸層，讓白色文字在亮的照片上也看得清楚
+   ・下層是照片；路徑從 css 資料夾出發，所以要先 ../ 回到上一層，再進 img
+   ・center / cover：照片置中，並放大到剛好蓋滿整個畫面（多的部分裁掉） */
+.sv-video-1 {
+  background: linear-gradient(rgba(0, 0, 0, 0.35), transparent 25%, transparent 55%, rgba(0, 0, 0, 0.6)),
+              url("../img/video-dorm.jpg") center / cover;
+}
+
+.sv-video-2 {
+  background: linear-gradient(rgba(0, 0, 0, 0.35), transparent 25%, transparent 55%, rgba(0, 0, 0, 0.6)),
+              url("../img/video-statue.jpg") center / cover;
+}
+
+.sv-video-3 {
+  background: linear-gradient(rgba(0, 0, 0, 0.35), transparent 25%, transparent 55%, rgba(0, 0, 0, 0.6)),
+              url("../img/video-sunrise.jpg") center / cover;
+}
+
+/* 自動往上滑：停一下 → 滑到下一支 → 停一下 → ……
+   每次往上移 25%（一支影片的高度）；最後移到第 4 支（跟第 1 支一樣），
+   動畫重新開始時跳回第 1 支，看起來就像無限滑下去 */
+@keyframes swipe {
+  0%, 25%   { transform: translateY(0); }
+  30%, 55%  { transform: translateY(-25%); }
+  60%, 85%  { transform: translateY(-50%); }
+  90%, 100% { transform: translateY(-75%); }
+}
+
+/* 右側的愛心、留言、分享：直的排一排 */
+.sv-side {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  position: absolute;
+  right: 10px;
+  bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  font-size: 0.7rem;
+}
+
+/* 圖示：半透明的圓 */
+.sv-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;                  /* 行高等於高度 → 文字垂直置中 */
+  margin: 0 auto 2px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.25);
+  font-size: 1rem;
+}
+
+/* 左下角的帳號、說明 */
+.sv-caption {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  position: absolute;
+  left: 14px;
+  right: 64px;                        /* 右邊留空間給圖示 */
+  bottom: 24px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.sv-user {
+  font-weight: bold;
+}
+
+
+/* ========== 展品二：限時動態 ========== */
+
+/* 背景：用漸層畫出夕陽照片 */
+.story-screen {
+  background: linear-gradient(#FFB88C, #DE6262 60%, #5B2A6E);
+}
+
+/* 上方進度條：三段平分寬度 */
+.story-bars {
+  position: absolute;
+  top: 44px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+}
+
+.story-bar {
+  flex: 1;                            /* 三段平分 */
+  height: 3px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+}
+
+/* 已經看完的那段：整條白色 */
+.story-bar-done {
+  background-color: #FFFFFF;
+}
+
+/* 正在播放的那段：裡面的白色慢慢填滿 */
+.story-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background-color: #FFFFFF;
+  animation: story-progress 5s linear infinite;
+}
+
+@keyframes story-progress {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* 發布者 */
+.story-head {
+  position: absolute;
+  top: 58px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+/* 頭像外圈：IG 的漸層色（黃 → 橘 → 桃紅 → 紫） */
+.story-ring {
+  display: inline-block;
+  padding: 2px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #FEDA75, #FA7E1E, #D62976, #962FBF);
+}
+
+.story-avatar {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #C9CCD1;
+  border: 2px solid #FFFFFF;
+}
+
+.story-name {
+  font-weight: bold;
+}
+
+.story-time {
+  opacity: 0.75;
+}
+
+/* 文字貼紙：白底、圓角、稍微傾斜 */
+.story-screen .story-sticker {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-4deg);  /* 先置中，再轉 -4 度 */
+  background-color: #FFFFFF;
+  color: #1C1C1E;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 8px;
+  white-space: nowrap;                /* 不換行 */
+}
+
+/* 下方回覆框 */
+.story-reply {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-input {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
+
+.story-heart {
+  font-size: 1.3rem;
+}
+
+/* ========== 無障礙：使用者在系統設定「減少動態效果」時，停止動畫 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .sv-track,
+  .story-bar-fill {
+    animation: none;
+  }
+}

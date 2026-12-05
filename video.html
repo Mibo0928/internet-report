@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>短影音展區｜網路時光博物館</title>
+  <!-- 1. Bootstrap 4.6 的 CSS（放最前面） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- 2. Google 字型：思源宋體（展區大標題用） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap">
+  <!-- 3. 所有頁面共用的樣式：導覽列、展區共用版面 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 這個展區專用的樣式（放在 style.css 後面，才能覆蓋共用設定） -->
+  <link rel="stylesheet" href="css/video.css">
+  <!-- 4. Bootstrap 4.6 的 JS（照上課模板）：先放 jQuery，再放 popper，最後放 bootstrap.bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== 導覽列（每頁都一樣，只有 active 的位置不同） ========== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-museum fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">網路時光博物館</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">大廳</a></li>
+          <li class="nav-item"><a class="nav-link" href="bbs.html">BBS</a></li>
+          <li class="nav-item"><a class="nav-link" href="y2k.html">2000 年代</a></li>
+          <li class="nav-item"><a class="nav-link" href="social.html">社群</a></li>
+          <li class="nav-item active">
+            <a class="nav-link" href="video.html">短影音 <span class="sr-only">(目前頁面)</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 展區主視覺：深色橫幅 ========== -->
+  <header class="exhibit-hero">
+    <span class="hero-bg-text" aria-hidden="true">SWIPE</span>
+    <div class="container hero-content">
+      <p class="hero-hall">HALL 04 ・ 2020s</p>
+      <h1 class="hero-title">短影音</h1>
+      <p class="hero-intro">手指一滑，下一支影片就來了；朋友的近況，24 小時後就消失。</p>
+    </div>
+  </header>
+
+  <!-- ========== 頁面內容 ========== -->
+  <main class="container py-5">
+
+    <!-- 展品一：短影音畫面 -->
+    <div class="row mb-5">
+      <!-- 左格：展品 -->
+      <div class="col-md-7">
+        <!-- 手機：外框 → 螢幕（含動態島） -->
+        <div class="phone">
+          <div class="phone-screen sv-screen">
+            <span class="phone-island"></span>
+            <!-- 螢幕加上 sv-screen：變成短影音畫面 -->
+              <!-- 上方的分頁標籤：固定不動，疊在影片上面 -->
+              <p class="sv-tabs">追蹤中　<span class="sv-tab-active">為你推薦</span></p>
+              <!-- 影片軌道（照片都是自己拍的）：4 支影片直直排在一起，整條往上移動，看起來就像一直往上滑
+                   第 4 支跟第 1 支一模一樣，動畫回到開頭時才不會看出接縫 -->
+              <div class="sv-track">
+                  <div class="sv-video sv-video-1">
+                    <!-- 右側：愛心、留言、分享 -->
+                    <div class="sv-side">
+                      <p><span class="sv-icon">♥</span>12.3萬</p>
+                      <p><span class="sv-icon">…</span>856</p>
+                      <p><span class="sv-icon">➦</span>分享</p>
+                    </div>
+                    <!-- 左下：帳號、說明 -->
+                    <div class="sv-caption">
+                      <p class="sv-user">@阿光</p>
+                      <p>從床上看出去的小窩 #小窩 #大學日常 #我愛嘉大</p>
+                    </div>
+                  </div>
+                  <div class="sv-video sv-video-2">
+                    <!-- 右側：愛心、留言、分享 -->
+                    <div class="sv-side">
+                      <p><span class="sv-icon">♥</span>8.7萬</p>
+                      <p><span class="sv-icon">…</span>1,204</p>
+                      <p><span class="sv-icon">➦</span>分享</p>
+                    </div>
+                    <!-- 左下：帳號、說明 -->
+                    <div class="sv-caption">
+                      <p class="sv-user">@嘉義散步中</p>
+                      <p>路邊遇到超可愛的雕像！#嘉義 #檜意森活村</p>
+                    </div>
+                  </div>
+                  <div class="sv-video sv-video-3">
+                    <!-- 右側：愛心、留言、分享 -->
+                    <div class="sv-side">
+                      <p><span class="sv-icon">♥</span>25.1萬</p>
+                      <p><span class="sv-icon">…</span>3,318</p>
+                      <p><span class="sv-icon">➦</span>分享</p>
+                    </div>
+                    <!-- 左下：帳號、說明 -->
+                    <div class="sv-caption">
+                      <p class="sv-user">@追日出的人</p>
+                      <p>凌晨爬起來，值得了 #阿里山日出</p>
+                    </div>
+                  </div>
+                  <div class="sv-video sv-video-1">
+                    <!-- 右側：愛心、留言、分享 -->
+                    <div class="sv-side">
+                      <p><span class="sv-icon">♥</span>12.3萬</p>
+                      <p><span class="sv-icon">…</span>856</p>
+                      <p><span class="sv-icon">➦</span>分享</p>
+                    </div>
+                    <!-- 左下：帳號、說明 -->
+                    <div class="sv-caption">
+                      <p class="sv-user">@阿光</p>
+                      <p>從床上看出去的小窩 #小窩 #大學日常 #我愛嘉大</p>
+                    </div>
+                  </div>
+              </div>
+          </div>
+        </div>
+      </div>
+      <!-- 右格：說明牌 -->
+      <div class="col-md-5">
+        <div class="exhibit-label">
+          <p class="label-no">EXHIBIT 01</p>
+          <h2>短影音</h2>
+          <p class="label-text">短影音通常只有 15 秒到 3 分鐘，往上一滑就換下一支。要看什麼不再是自己去找，而是由平台依照你的喜好推薦，一不小心就滑了好幾個小時。</p>
+          <!-- 現在的用語（短影音是現在進行式，所以不叫「當年」） -->
+          <div class="label-terms">
+            <p class="terms-title">現在的用語</p>
+            <ul>
+              <li><span>滑</span>往上滑動螢幕，看下一支影片</li>
+              <li><span>演算法</span>平台依照你看過的內容，決定接下來給你看什麼</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 展品二：限時動態 -->
+    <div class="row mb-5">
+      <!-- 左格：展品 -->
+      <div class="col-md-7">
+        <!-- 手機：外框 → 螢幕（含動態島） -->
+        <div class="phone">
+          <div class="phone-screen story-screen">
+            <span class="phone-island"></span>
+            <!-- 螢幕加上 story-screen：變成限時動態畫面 -->
+              <!-- 上方的進度條：3 段，第 1 段看完了、第 2 段正在播、第 3 段還沒看 -->
+              <div class="story-bars">
+                <span class="story-bar story-bar-done"></span>
+                <span class="story-bar story-bar-now"><span class="story-bar-fill"></span></span>
+                <span class="story-bar"></span>
+              </div>
+              <!-- 發布者：頭像外面一圈漸層，表示「有新的限動」 -->
+              <div class="story-head">
+                <span class="story-ring"><span class="story-avatar"></span></span>
+                <span class="story-name">小美</span>
+                <span class="story-time">3 小時</span>
+              </div>
+              <!-- 中間的文字貼紙 -->
+              <p class="story-sticker">期末終於結束啦！！</p>
+              <!-- 下方的回覆框 -->
+              <div class="story-reply">
+                <span class="story-input">傳送訊息……</span>
+                <span class="story-heart">♡</span>
+              </div>
+          </div>
+        </div>
+      </div>
+      <!-- 右格：說明牌 -->
+      <div class="col-md-5">
+        <div class="exhibit-label">
+          <p class="label-no">EXHIBIT 02</p>
+          <h2>限時動態</h2>
+          <p class="label-text">限時動態只會留下 24 小時。以前大家在部落格寫長長的文章，一直留在網路上；現在更習慣分享「當下」：一張照片、一句話，看完就消失。</p>
+          <!-- 現在的用語（短影音是現在進行式，所以不叫「當年」） -->
+          <div class="label-terms">
+            <p class="terms-title">現在的用語</p>
+            <ul>
+              <li><span>限動</span>限時動態的簡稱，24 小時後自動消失</li>
+              <li><span>已讀</span>看過對方的訊息或限動，對方會知道</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小知識：置中的大字引言 -->
+    <section class="exhibit-trivia">
+      <p class="trivia-tag">DID YOU KNOW</p>
+      <blockquote class="trivia-quote">「短影音 78.46%，首度超越社群媒體」</blockquote>
+      <p class="trivia-source">── 2025 年台灣網路報告：台灣成年人的短影音使用率，首次超過社群媒體（76.86%）</p>
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+/* =========================================
+   社群展區 專用樣式
+   只有這一頁會載入這個檔案，改這裡不會影響其他頁面
+   ========================================= */
+
+/* 這個展區的代表色：通知紅（會覆蓋 style.css 的預設值） */
+:root {
+  --hall-accent: #FF6B6B;       /* 亮紅色：用在深色橫幅上 */
+  --hall-accent-dark: #D93025;  /* 深紅色：用在淺色牆面上 */
+}
+
+/* ========== 筆電 ========== */
+/* 裝置演變：大頭電腦（BBS）→ 液晶螢幕（2000 年代）→ 筆電（社群） */
+
+/* 螢幕外框：深色、上方圓角 */
+.laptop-screen {
+  position: relative;                 /* 讓鏡頭以它為基準定位 */
+  background-color: #1E1F22;
+  border-radius: 12px 12px 0 0;       /* 四個角依序：左上 右上 右下 左下 */
+  padding: 18px 14px 14px;
+}
+
+/* 鏡頭：上方正中間的小圓點 */
+.laptop-camera {
+  position: absolute;
+  top: 6px;
+  left: 50%;                          /* 先移到一半的位置…… */
+  margin-left: -3px;                  /* ……再往回移自己寬度的一半，就剛好置中 */
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #3A3C40;
+}
+
+/* 螢幕顯示區 */
+.laptop-display {
+  min-height: 300px;
+  overflow: hidden;                   /* 超出螢幕的東西不顯示 */
+}
+
+/* 鍵盤底座：比螢幕寬一點，往左右各凸出 18px */
+.laptop-base {
+  height: 14px;
+  background: linear-gradient(#D5D8DD, #B4B8BF);
+  border-radius: 0 0 10px 10px;
+  margin: 0 -18px;                    /* 負的外距：往外凸出 */
+}
+
+/* 底座上方打開螢幕用的凹槽 */
+.laptop-notch {
+  width: 80px;
+  height: 5px;
+  background-color: #9EA3AB;
+  border-radius: 0 0 6px 6px;
+  margin: 0 auto;
+}
+
+/* ========== 展品一：動態牆 ========== */
+
+.fb-page {
+  background-color: #E9EBEE;
+  font-family: "Microsoft JhengHei", sans-serif;  /* 2010 年代常見的微軟正黑體 */
+  font-size: 0.85rem;
+  color: #1C1E21;
+}
+
+.fb-page p {
+  margin: 0;
+}
+
+/* 頂端藍色列 */
+.fb-topbar {
+  background-color: #4267B2;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 14px;                          /* 每個項目之間的距離 */
+  padding: 8px 12px;
+}
+
+/* 搜尋框：佔滿左邊剩下的空間 */
+.fb-search {
+  flex: 1;
+  background-color: #FFFFFF;
+  color: #90949C;
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+}
+
+/* 通知旁的紅色數字：position 讓它貼在右上角 */
+.fb-nav {
+  position: relative;
+}
+
+.fb-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background-color: #FA3E3E;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: bold;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 10px;                /* 圓角夠大就變成膠囊形 */
+}
+
+/* 動態區 */
+.fb-feed {
+  padding: 12px;
+}
+
+/* 一則貼文：白色卡片 */
+.fb-post {
+  background-color: #FFFFFF;
+  border: 1px solid #DDDFE2;
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+/* 貼文開頭：頭像＋名字 */
+.fb-post-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.fb-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #C9CCD1;
+}
+
+.fb-page .fb-name {
+  font-weight: bold;
+  color: #385898;
+}
+
+.fb-page .fb-meta {
+  font-size: 0.7rem;
+  color: #90949C;
+}
+
+/* 照片：用漸層畫出天空和海（不用真的圖片） */
+.fb-photo {
+  height: 90px;
+  margin: 8px 0;
+  border-radius: 3px;
+  background: linear-gradient(#9FD3F2 0%, #9FD3F2 55%, #3E8FC4 55%, #2E6E9E 100%);
+}
+
+/* 誰按讚 */
+.fb-page .fb-likes {
+  font-size: 0.75rem;
+  color: #90949C;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+/* 讚、留言、分享 */
+.fb-actions {
+  display: flex;
+  justify-content: space-around;      /* 平均分散 */
+  padding-top: 6px;
+  color: #606770;
+}
+
+/* 「讚」：transition 讓變化有過程，不會一下子跳過去 */
+.fb-like {
+  display: inline-block;              /* 行內元素要改成 inline-block 才能放大 */
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+
+/* 滑鼠移上去：放大 1.3 倍、變藍色 */
+.fb-like:hover {
+  transform: scale(1.3);
+  color: #2D6CDF;
+  font-weight: bold;
+}
+
+/* ========== 展品二：臉書小遊戲（水族箱） ========== */
+
+.aquarium {
+  background-color: #0F3D5E;
+  font-family: "Microsoft JhengHei", sans-serif;
+  font-size: 0.8rem;
+}
+
+/* 遊戲上方的資訊列 */
+.aq-topbar {
+  display: flex;
+  justify-content: space-between;
+  background-color: #FFB347;
+  color: #5A3400;
+  font-weight: bold;
+  padding: 6px 12px;
+}
+
+/* 水族箱本體：上淺下深的藍色漸層 */
+.aq-tank {
+  position: relative;                 /* 讓裡面的魚、泡泡以它為基準定位 */
+  height: 230px;
+  background: linear-gradient(#6FD0EC, #1F7FB5);
+  overflow: hidden;                   /* 游出去的魚不顯示 */
+}
+
+/* 沙子 */
+.aq-sand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background-color: #E9D3A0;
+}
+
+/* 水草 */
+.aq-plant {
+  position: absolute;
+  bottom: 18px;
+  width: 12px;
+  background-color: #3BA55C;
+  border-radius: 10px 10px 0 0;
+}
+
+.aq-plant-1 { left: 12%; height: 80px; }
+.aq-plant-2 { left: 82%; height: 60px; }
+
+/* ----- 魚 ----- */
+/* 身體：橢圓形；頭朝左 */
+.fish {
+  position: absolute;
+  width: 40px;
+  height: 22px;
+  border-radius: 50%;
+  animation: swim 9s linear infinite; /* 播放 swim 動畫，9 秒一圈，無限重複 */
+}
+
+/* 尾巴：用 ::after 在魚身後面多畫一個三角形 */
+.fish::after {
+  content: "";                        /* ::after 一定要有 content，空的也要寫 */
+  position: absolute;
+  right: -12px;
+  top: 3px;
+  border-top: 8px solid transparent;  /* 上下透明、右邊有顏色 → 變成三角形 */
+  border-bottom: 8px solid transparent;
+  border-right: 14px solid;           /* 不寫顏色：自動跟文字顏色（color）一樣 */
+  color: inherit;
+}
+
+/* 眼睛：用 ::before 畫一個白點 */
+.fish::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+}
+
+/* 三條魚：顏色、高度、速度都不一樣 */
+.fish-1 {
+  top: 40px;
+  background-color: #FF9F43;
+  color: #FF9F43;                     /* 尾巴會用這個顏色 */
+}
+
+.fish-2 {
+  top: 100px;
+  background-color: #FF6B9A;
+  color: #FF6B9A;
+  animation-duration: 12s;            /* 游比較慢 */
+  animation-delay: -4s;               /* 負的延遲：一開始就在半路上，三條魚才不會擠在一起 */
+}
+
+.fish-3 {
+  top: 150px;
+  width: 30px;
+  height: 16px;
+  background-color: #FFE066;
+  color: #FFE066;
+  animation-duration: 7s;
+  animation-delay: -2s;
+}
+
+.fish-3::after {
+  top: 0;                             /* 小魚的尾巴位置要跟著調整 */
+}
+
+/* 游動：往左游 → 轉身 → 往右游 → 轉身
+   scaleX(-1) 是左右翻轉，讓魚往右游的時候頭朝右 */
+@keyframes swim {
+  0%   { left: 75%; transform: scaleX(1); }
+  49%  { left: 8%;  transform: scaleX(1); }
+  50%  { left: 8%;  transform: scaleX(-1); }
+  99%  { left: 75%; transform: scaleX(-1); }
+  100% { left: 75%; transform: scaleX(1); }
+}
+
+/* ----- 泡泡 ----- */
+.bubble {
+  position: absolute;
+  bottom: 24px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.8);  /* rgba 的第 4 個數字是透明度 */
+  border-radius: 50%;
+  animation: rise 4s linear infinite;
+}
+
+.bubble-1 { left: 20%; }
+.bubble-2 { left: 55%; animation-delay: -1.5s; width: 6px; height: 6px; }
+.bubble-3 { left: 70%; animation-delay: -3s; }
+
+/* 往上冒，越高越透明 */
+@keyframes rise {
+  from { transform: translateY(0);      opacity: 1; }
+  to   { transform: translateY(-200px); opacity: 0; }
+}
+
+/* 好友互動的通知 */
+.aquarium .aq-notice {
+  background-color: #FFF8D6;
+  color: #5A4A00;
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 2px solid #E2C75A;
+}
+
+/* ========== 無障礙：使用者在系統設定「減少動態效果」時，停止動畫 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .fish,
+  .bubble {
+    animation: none;
+  }
+}

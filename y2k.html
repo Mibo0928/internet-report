@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2000 年代：即時通與部落格｜網路時光博物館</title>
+  <!-- 1. Bootstrap 4.6 的 CSS（放最前面） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- 2. Google 字型：思源宋體（展區大標題用） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap">
+  <!-- 3. 所有頁面共用的樣式：導覽列、展區共用版面 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 這個展區專用的樣式（放在 style.css 後面，才能覆蓋共用設定） -->
+  <link rel="stylesheet" href="css/y2k.css">
+  <!-- 4. Bootstrap 4.6 的 JS（照上課模板）：先放 jQuery，再放 popper，最後放 bootstrap.bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== 導覽列（每頁都一樣，只有 active 的位置不同） ========== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-museum fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">網路時光博物館</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">大廳</a></li>
+          <li class="nav-item"><a class="nav-link" href="bbs.html">BBS</a></li>
+          <li class="nav-item active">
+            <a class="nav-link" href="y2k.html">2000 年代 <span class="sr-only">(目前頁面)</span></a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="social.html">社群</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">短影音</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 展區主視覺：深色橫幅 ========== -->
+  <header class="exhibit-hero">
+    <span class="hero-bg-text" aria-hidden="true">2000s</span>
+    <div class="container hero-content">
+      <p class="hero-hall">HALL 02 ・ 2000s</p>
+      <h1 class="hero-title">即時通與部落格</h1>
+      <p class="hero-intro">下課回家第一件事，登入即時通，再去逛朋友的部落格留言。</p>
+    </div>
+  </header>
+
+  <!-- ========== 頁面內容 ========== -->
+  <main class="container py-5">
+
+    <!-- 展品一：即時通聊天視窗 -->
+    <div class="row mb-5">
+      <!-- 左格：展品 -->
+      <div class="col-md-7">
+        <!-- 液晶螢幕：外殼 → 螢幕 → 電源燈 → 支架 → 底座 -->
+        <div class="lcd">
+          <div class="lcd-body">
+            <!-- 螢幕加上 im-desktop：變成藍色桌面，聊天視窗放在中間 -->
+            <div class="lcd-screen im-desktop">
+              <!-- 即時通聊天視窗 -->
+              <div class="im-window">
+                <!-- 藍色標題列 -->
+                <div class="im-titlebar">
+                  <span>與 ~*小美*~ 的對話</span>
+                  <span>_ □ ×</span>
+                </div>
+                <!-- 對方的狀態：綠燈＋暱稱 -->
+                <p class="im-status"><span class="im-dot"></span>~*小美*~ (線上)　期末考加油ㄉ ^_^</p>
+                <!-- 對話內容 -->
+                <div class="im-messages">
+                  <p><span class="im-name im-me">阿明 說：</span><br>期末報告做完了嗎 &gt;&lt;</p>
+                  <p><span class="im-name im-friend">~*小美*~ 說：</span><br>還沒 QQ 今天要熬夜了</p>
+                  <p><span class="im-name im-me">阿明 說：</span><br>加油～做完借我看 XD</p>
+                  <p class="im-system">~*小美*~ 傳送了一個「震動」！</p>
+                </div>
+                <!-- 輸入列＋震動按鈕 -->
+                <div class="im-input">
+                  <span class="im-typing">輸入訊息……</span>
+                  <button class="im-nudge" type="button">震動</button>
+                </div>
+              </div>
+            </div>
+            <div class="lcd-power"><span class="lcd-led"></span></div>
+          </div>
+          <div class="lcd-neck"></div>
+          <div class="lcd-base"></div>
+        </div>
+      </div>
+      <!-- 右格：說明牌 -->
+      <div class="col-md-5">
+        <div class="exhibit-label">
+          <p class="label-no">EXHIBIT 01</p>
+          <h2>即時通訊</h2>
+          <p class="label-text">2000 年代還沒有智慧型手機，大家下課回家就打開電腦登入即時通，跟同學一對一聊天。暱稱和上線狀態都能自己設定，是那個年代最重要的聯絡方式。</p>
+          <!-- 當年的用語 -->
+          <div class="label-terms">
+            <p class="terms-title">當年的用語</p>
+            <ul>
+              <li><span>震動</span>讓對方的視窗抖一下，催人快回</li>
+              <li><span>暱稱</span>可以隨時改，常拿來寫心情</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 展品二：個人部落格 -->
+    <div class="row mb-5">
+      <!-- 左格：展品 -->
+      <div class="col-md-7">
+        <!-- 液晶螢幕：外殼 → 螢幕 → 電源燈 → 支架 → 底座 -->
+        <div class="lcd">
+          <div class="lcd-body">
+            <!-- 螢幕加上 blog-page：變成花俏的部落格頁面 -->
+            <div class="lcd-screen blog-page">
+              <!-- 部落格標題：會發光的粉紅字 -->
+              <p class="blog-title">☆ 小美的秘密花園 ☆</p>
+              <p class="blog-welcome">歡迎光臨～留言給我唷 ★</p>
+
+              <!-- 心情文章：粉紅虛線框 -->
+              <div class="blog-post">
+                <p class="blog-post-title">今天的心情：期末好忙 &gt;"&lt;</p>
+                <p>報告寫到半夜，喝了三杯奶茶，明天還要考試 QQ</p>
+                <p class="blog-post-info">2006/06/12 23:45　回應(5)</p>
+              </div>
+
+              <!-- 留言板 -->
+              <p class="blog-board-title">♥ 留言板 ♥</p>
+              <div class="blog-comment"><span class="blog-comment-name">阿明</span>：安安～來回訪囉</div>
+              <div class="blog-comment"><span class="blog-comment-name">小華</span>：你的版面好可愛！教我改～</div>
+
+              <!-- 最底下：背景音樂＋訪客計數器 -->
+              <div class="blog-footer">
+                <span>♪ 背景音樂播放中</span>
+                <span>您是第 <span class="blog-counter">001234</span> 位訪客</span>
+              </div>
+            </div>
+            <div class="lcd-power"><span class="lcd-led"></span></div>
+          </div>
+          <div class="lcd-neck"></div>
+          <div class="lcd-base"></div>
+        </div>
+      </div>
+      <!-- 右格：說明牌 -->
+      <div class="col-md-5">
+        <div class="exhibit-label">
+          <p class="label-no">EXHIBIT 02</p>
+          <h2>個人部落格</h2>
+          <p class="label-text">無名小站原本是 1999 年交大學生架設的 BBS 站，2003 年推出網路相簿，接著推出部落格，成為很多人寫日記、放照片的地方。</p>
+          <!-- 當年的用語 -->
+          <div class="label-terms">
+            <p class="terms-title">當年的用語</p>
+            <ul>
+              <li><span>回訪</span>別人來你的部落格留言，你也去對方那裡留言</li>
+              <li><span>訪客計數器</span>顯示有多少人來過</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小知識：置中的大字引言 -->
+    <section class="exhibit-trivia">
+      <p class="trivia-tag">DID YOU KNOW</p>
+      <blockquote class="trivia-quote">「每 10 個台灣網友，就有 7 個有自己的部落格」</blockquote>
+      <p class="trivia-source">── 2008 年國際調查，台灣網友擁有部落格的比例全球第二</p>
+    </section>
+
+  </main>
+
+</body>
+</html>
